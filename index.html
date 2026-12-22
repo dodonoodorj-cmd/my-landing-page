@@ -1,0 +1,602 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Наран Кофе | Улаанбаатар хотын төвд</title>
+<meta name="description" content="Наран Кофе — өглөө бүр шинээр шарсан кофе, гар хийцийн амттан. Сүхбаатар дүүрэг, Энхтайваны өргөн чөлөө 12.">
+<style>
+  :root {
+    --bg: #fbf7f2;
+    --card: #ffffff;
+    --ink: #2b1d14;
+    --muted: #7a6656;
+    --brand: #6f4426;
+    --accent: #e0a040;
+    --line: #eadfd3;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+  /* Header */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(251, 247, 242, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; font-size: 1.25rem; color: var(--brand); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  .nav ul { display: flex; gap: 24px; list-style: none; }
+  .nav ul a { text-decoration: none; color: var(--muted); font-weight: 500; }
+  .nav ul a:hover { color: var(--brand); }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 999px;
+    background: var(--brand); color: #fff; text-decoration: none; font-weight: 600;
+    transition: transform .15s, background .15s;
+  }
+  .btn:hover { background: #5a361e; transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+  .btn.ghost:hover { background: var(--brand); color: #fff; }
+
+  /* Hero */
+  .hero {
+    background: linear-gradient(135deg, #3b2416 0%, #6f4426 60%, #a8682e 100%);
+    color: #fff; padding: 96px 0 104px;
+  }
+  .hero .tag {
+    display: inline-block; padding: 6px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.15); font-size: .9rem; margin-bottom: 18px;
+  }
+  .hero h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.15; max-width: 720px; }
+  .hero p { font-size: 1.15rem; max-width: 600px; margin: 18px 0 32px; opacity: .9; }
+  .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .hero .btn { background: var(--accent); color: var(--ink); }
+  .hero .btn:hover { background: #f0b550; }
+  .hero .btn.ghost { background: transparent; color: #fff; border-color: #fff; }
+  .hero .btn.ghost:hover { background: #fff; color: var(--brand); }
+  .facts { display: flex; flex-wrap: wrap; gap: 32px; margin-top: 48px; }
+  .facts div strong { display: block; font-size: 1.6rem; color: var(--accent); }
+  .facts div { font-size: .95rem; opacity: .9; }
+
+  /* Sections */
+  section { padding: 80px 0; }
+  .eyebrow { color: var(--accent); font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; }
+  h2 { font-size: clamp(1.7rem, 3.5vw, 2.4rem); color: var(--brand); margin: 6px 0 14px; }
+  .lead { color: var(--muted); max-width: 640px; margin-bottom: 40px; }
+  .grid { display: grid; gap: 20px; }
+  .g2 { grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .g3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 28px;
+  }
+  .card h3 { color: var(--brand); margin-bottom: 8px; font-size: 1.2rem; }
+  .card p { color: var(--muted); }
+  .icon { font-size: 1.8rem; margin-bottom: 10px; }
+
+  /* Menu */
+  .menu-table { width: 100%; border-collapse: collapse; }
+  .menu-table th {
+    text-align: left; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--muted); padding: 0 0 10px; border-bottom: 2px solid var(--line);
+  }
+  .menu-table td { padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .menu-table tr:last-child td { border-bottom: none; }
+  .menu-table .p { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 16px; }
+  .menu-table th.p { text-align: right; }
+  .note { font-size: .85rem; color: var(--muted); }
+
+  /* Hours */
+  .hours li { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px dashed var(--line); list-style: none; gap: 16px; }
+  .hours li:last-child { border-bottom: none; }
+  .hours .closed { color: #b4442c; font-weight: 600; }
+
+  /* Promo */
+  .promo { background: #f3e6d6; }
+  .promo .card { background: #fffaf3; }
+
+  /* FAQ */
+  details {
+    background: var(--card); border: 1px solid var(--line); border-radius: 12px;
+    padding: 18px 22px; margin-bottom: 12px;
+  }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; }
+  summary::after { content: "+"; color: var(--accent); font-size: 1.3rem; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); margin-top: 10px; }
+
+  /* Contact */
+  .contact { background: var(--brand); color: #fff; }
+  .contact h2 { color: #fff; }
+  .contact .lead { color: rgba(255,255,255,.8); }
+  .contact .card { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.18); }
+  .contact .card h3 { color: var(--accent); }
+  .contact .card p, .contact .card a { color: #fff; }
+  .contact .btn { background: var(--accent); color: var(--ink); margin-top: 28px; }
+
+  footer { background: #2b1d14; color: rgba(255,255,255,.6); text-align: center; padding: 24px 0; font-size: .9rem; }
+
+  /* AI chat */
+  .chat-toggle {
+    position: fixed; right: 20px; bottom: 20px; z-index: 50;
+    width: 60px; height: 60px; border-radius: 50%; border: none; cursor: pointer;
+    background: var(--brand); color: #fff; font-size: 1.6rem;
+    box-shadow: 0 8px 24px rgba(43,29,20,.3); transition: transform .15s;
+  }
+  .chat-toggle:hover { transform: scale(1.06); }
+  .chat-panel {
+    position: fixed; right: 20px; bottom: 92px; z-index: 50;
+    width: 360px; max-width: calc(100vw - 40px); height: 500px; max-height: calc(100vh - 120px);
+    background: #fff; border: 1px solid var(--line); border-radius: 18px;
+    box-shadow: 0 16px 48px rgba(43,29,20,.25);
+    display: none; flex-direction: column; overflow: hidden;
+  }
+  .chat-panel.open { display: flex; }
+  .chat-head { background: var(--brand); color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .chat-head strong { display: block; }
+  .chat-head small { opacity: .8; }
+  .chat-close { background: none; border: none; color: #fff; font-size: 1.4rem; cursor: pointer; }
+  .chat-body { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 10px; background: var(--bg); }
+  .msg { max-width: 85%; padding: 10px 14px; border-radius: 14px; font-size: .95rem; white-space: pre-wrap; word-wrap: break-word; }
+  .msg.bot { background: #fff; border: 1px solid var(--line); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .msg.user { background: var(--brand); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .msg.err { background: #fdecea; color: #8a2d1c; border: 1px solid #f3c4bb; }
+  .msg.typing { color: var(--muted); font-style: italic; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chips button {
+    background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px;
+    font-size: .85rem; cursor: pointer; color: var(--brand);
+  }
+  .chips button:hover { border-color: var(--brand); }
+  .chat-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid var(--line); }
+  .chat-form input {
+    flex: 1; padding: 10px 14px; border: 1px solid var(--line); border-radius: 999px;
+    font: inherit; outline: none;
+  }
+  .chat-form input:focus { border-color: var(--brand); }
+  .chat-form button {
+    border: none; background: var(--brand); color: #fff; border-radius: 999px;
+    padding: 0 16px; font-weight: 600; cursor: pointer;
+  }
+  .chat-form button:disabled { opacity: .5; cursor: default; }
+  .chat-form .mic {
+    width: 42px; flex: none; padding: 0; font-size: 1.15rem;
+    background: #fff; color: var(--brand); border: 1px solid var(--line);
+  }
+  .chat-form .mic:hover:not(:disabled) { border-color: var(--brand); }
+  .chat-form .mic.rec { background: #c0392b; color: #fff; border-color: #c0392b; animation: pulse 1.2s infinite; }
+  .chat-form .mic.busy { cursor: wait; }
+  @keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(192,57,43,.5); }
+    70% { box-shadow: 0 0 0 10px rgba(192,57,43,0); }
+    100% { box-shadow: 0 0 0 0 rgba(192,57,43,0); }
+  }
+
+  @media (max-width: 760px) {
+    .nav ul { display: none; }
+    section { padding: 60px 0; }
+    .hero { padding: 72px 0 80px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a href="#" class="logo">☀ Наран <span>Кофе</span></a>
+    <ul>
+      <li><a href="#about">Бидний тухай</a></li>
+      <li><a href="#menu">Цэс</a></li>
+      <li><a href="#services">Үйлчилгээ</a></li>
+      <li><a href="#faq">Асуулт</a></li>
+      <li><a href="#contact">Холбоо барих</a></li>
+    </ul>
+    <a href="tel:99112233" class="btn">Захиалах</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="tag">📍 Улаанбаатар хотын төвд · Төрийн ордноос 5 минут</span>
+    <h1>Өглөө бүр шинээр шарсан кофе, гар хийцийн амттан</h1>
+    <p>Ганцаараа ажиллах, найзуудтайгаа уулзах, жижиг хурал хийхэд тохиромжтой тав тухтай кофе шоп.</p>
+    <div class="actions">
+      <a href="#menu" class="btn">Цэс үзэх</a>
+      <a href="tel:99112233" class="btn ghost">📞 9911-2233</a>
+    </div>
+    <div class="facts">
+      <div><strong>40</strong>суудал</div>
+      <div><strong>Үнэгүй</strong>Wi-Fi</div>
+      <div><strong>30–45 мин</strong>хүргэлт</div>
+      <div><strong>10 дахь</strong>кофе үнэгүй</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT + HOURS -->
+<section id="about">
+  <div class="wrap">
+    <span class="eyebrow">Бидний тухай</span>
+    <h2>Наран Кофе</h2>
+    <p class="lead">Улаанбаатар хотын төвд байрлах жижиг кофе шоп. Бид өглөө бүр шинээр шарсан кофе, гар хийцийн амттан санал болгодог.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="icon">📍</div>
+        <h3>Хаяг</h3>
+        <p>Сүхбаатар дүүрэг, 1-р хороо, Энхтайваны өргөн чөлөө 12, 1 давхар.<br>Төрийн ордноос алхаад 5 минут. Байрны өмнө 6 машины зогсоолтой.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🕗</div>
+        <h3>Ажлын цаг</h3>
+        <ul class="hours">
+          <li><span>Даваа – Баасан</span><strong>08:00 – 20:00</strong></li>
+          <li><span>Бямба – Ням</span><strong>09:00 – 20:00</strong></li>
+          <li><span>Баярын өдрүүд</span><strong>10:00 – 18:00</strong></li>
+          <li><span>1-р сарын 1, Цагаан сарын шинийн 1</span><span class="closed">Амарна</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu" style="background:#fff;">
+  <div class="wrap">
+    <span class="eyebrow">Цэс ба үнэ</span>
+    <h2>Манай цэс</h2>
+    <p class="lead">Бүх кофег овъёосны сүүгээр хийж болно. Какао, ногоон цай, лимонад сүүгүй.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>☕ Ундаа</h3>
+        <table class="menu-table">
+          <thead><tr><th></th><th class="p">Жижиг</th><th class="p">Том</th></tr></thead>
+          <tbody>
+            <tr><td>Американо</td><td class="p">6,000₮</td><td class="p">7,000₮</td></tr>
+            <tr><td>Латте</td><td class="p">7,500₮</td><td class="p">8,500₮</td></tr>
+            <tr><td>Капучино</td><td class="p">7,500₮</td><td class="p">8,500₮</td></tr>
+            <tr><td>Флэт уайт</td><td class="p">8,000₮</td><td class="p">—</td></tr>
+            <tr><td>Какао</td><td class="p">6,500₮</td><td class="p">7,500₮</td></tr>
+            <tr><td>Ногоон цай</td><td class="p">5,000₮</td><td class="p">6,000₮</td></tr>
+            <tr><td>Чацарганы лимонад</td><td class="p">7,000₮</td><td class="p">8,000₮</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>🥐 Амттан ба хоол</h3>
+        <table class="menu-table">
+          <tbody>
+            <tr><td>Чизкейк</td><td class="p">8,000₮</td></tr>
+            <tr><td>Шоколадтай брауни</td><td class="p">6,500₮</td></tr>
+            <tr><td>Цөцгийн тостой круассан</td><td class="p">5,500₮</td></tr>
+            <tr><td>Тахиатай сэндвич</td><td class="p">9,500₮</td></tr>
+            <tr><td>Овъёосны каша <br><span class="note">09:00–11:00 цагт</span></td><td class="p">7,000₮</td></tr>
+          </tbody>
+        </table>
+        <p class="note" style="margin-top:14px;">Бүтэн чизкейк (8 зүсэм) — 56,000₮, нэг өдрийн өмнө захиална.</p>
+      </div>
+      <div class="card">
+        <h3>✨ Нэмэлт</h3>
+        <table class="menu-table">
+          <tbody>
+            <tr><td>Овъёосны сүү</td><td class="p">+1,000₮</td></tr>
+            <tr><td>Нэмэлт эспрессо</td><td class="p">+1,500₮</td></tr>
+            <tr><td>Сироп <br><span class="note">ваниль, карамель, самар</span></td><td class="p">+800₮</td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin-top:24px;">🫘 Кофены үр</h3>
+        <table class="menu-table">
+          <tbody>
+            <tr><td>Шарсан кофены үр, 250 гр</td><td class="p">28,000₮</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <span class="eyebrow">Үйлчилгээ</span>
+    <h2>Бид юу санал болгодог вэ</h2>
+    <p class="lead">Кофе уухаас гадна ажиллах, уулзах, хүргүүлж авах боломжтой.</p>
+    <div class="grid g3">
+      <div class="card">
+        <div class="icon">🛵</div>
+        <h3>Хүргэлт</h3>
+        <p>Сүхбаатар, Чингэлтэй дүүрэгт 09:00–19:00 цагт, ихэвчлэн 30–45 минутад. 20,000₮-өөс дээш захиалгад үнэгүй, бусад тохиолдолд 3,000₮. Захиалгыг QPay-ээр урьдчилан төлнө.</p>
+      </div>
+      <div class="card">
+        <div class="icon">👥</div>
+        <h3>Хурлын өрөө</h3>
+        <p>2 давхарт 8 хүний суудалтай. Цагийн 25,000₮ — хүн бүрт нэг Американо багтсан. Дор хаяж нэг өдрийн өмнө утсаар захиална.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💻</div>
+        <h3>Ажиллах орчин</h3>
+        <p>Үнэгүй Wi-Fi (нууц үгийг кассаас асууна), 40 суудал, ширээ бүрийн дэргэд цахилгааны залгуур.</p>
+      </div>
+      <div class="card">
+        <div class="icon">⏱️</div>
+        <h3>Урьдчилсан захиалга</h3>
+        <p>9911-2233 дугаарт залгаж очих цагаа хэлбэл бэлдээд хүлээж байна.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💳</div>
+        <h3>Төлбөр</h3>
+        <p>Бэлэн мөнгө, банкны карт, QPay, SocialPay.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🐾</div>
+        <h3>Тэжээвэр амьтан</h3>
+        <p>Гадна талын зуны ширээнд тэжээвэр амьтантайгаа сууж болно. Дотор танхимд оруулахгүй.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <div class="wrap">
+    <span class="eyebrow">Урамшуулал</span>
+    <h2>Байнгын урамшуулал</h2>
+    <div class="grid g2" style="margin-top:28px;">
+      <div class="card">
+        <div class="icon">🎟️</div>
+        <h3>Гишүүнчлэлийн карт</h3>
+        <p>10 дахь кофе үнэгүй. Картыг кассаас үнэгүй авна.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎓</div>
+        <h3>Оюутны хөнгөлөлт −10%</h3>
+        <p>Даваа–Баасан гаригт 08:00–10:00 цагт оюутны үнэмлэх үзүүлбэл бүх ундаа 10% хямдарна.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap" style="max-width:800px;">
+    <span class="eyebrow">Түгээмэл асуулт</span>
+    <h2>Асуулт, хариулт</h2>
+    <div style="margin-top:28px;">
+      <details><summary>Урьдчилан захиалга өгч болох уу?</summary><p>Тийм. 9911-2233 дугаарт залгаж, очих цагаа хэлбэл бэлдээд хүлээж байна.</p></details>
+      <details><summary>Сүүгүй, веган сонголт байна уу?</summary><p>Бүх кофег овъёосны сүүгээр хийж болно (+1,000₮). Какао, ногоон цай, лимонад сүүгүй.</p></details>
+      <details><summary>Захиалгат бялуу хийдэг үү?</summary><p>Одоогоор захиалгат бялуу хийдэггүй. Чизкейкийг бүтнээр нь (8 зүсэм) 56,000₮-өөр нэг өдрийн өмнө захиалж болно.</p></details>
+      <details><summary>Тэжээвэр амьтантай орж болох уу?</summary><p>Гадна талын зуны ширээнд болно. Дотор танхимд оруулахгүй.</p></details>
+      <details><summary>Кофены үрийг тусад нь худалддаг уу?</summary><p>Тийм. 250 граммын шарсан кофены үр 28,000₮.</p></details>
+      <details><summary>Ажилд хүн авч байна уу?</summary><p>Нээлттэй ажлын байрны зарыг Facebook хуудсандаа тавьдаг.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="wrap">
+    <span class="eyebrow">Холбоо барих</span>
+    <h2>Бидэнтэй холбогдоорой</h2>
+    <p class="lead">Асуулт байвал утсаар эсвэл Facebook хуудсаар холбогдоно уу.</p>
+    <div class="grid g3">
+      <div class="card">
+        <h3>📞 Утас</h3>
+        <p><a href="tel:99112233">9911-2233</a><br>08:00 – 20:00</p>
+      </div>
+      <div class="card">
+        <h3>💬 Сошиал</h3>
+        <p>Facebook: Наран Кофе<br>Instagram: @naran.coffee</p>
+      </div>
+      <div class="card">
+        <h3>📍 Хаяг</h3>
+        <p>Сүхбаатар дүүрэг, 1-р хороо,<br>Энхтайваны өргөн чөлөө 12, 1 давхар</p>
+      </div>
+    </div>
+    <a href="tel:99112233" class="btn">Одоо залгах</a>
+  </div>
+</section>
+
+<footer>
+  © 2026 Наран Кофе · Улаанбаатар
+</footer>
+
+<!-- AI CHAT -->
+<button class="chat-toggle" id="chatToggle" aria-label="AI туслахтай чатлах">💬</button>
+<div class="chat-panel" id="chatPanel" role="dialog" aria-label="AI туслах">
+  <div class="chat-head">
+    <div><strong>☀ Наран Кофе туслах</strong><small>Цэс, үнэ, цаг, хүргэлтийн талаар асуугаарай</small></div>
+    <button class="chat-close" id="chatClose" aria-label="Хаах">×</button>
+  </div>
+  <div class="chat-body" id="chatBody">
+    <div class="msg bot">Сайн байна уу! 👋 Би Наран Кофегийн AI туслах. Юу асуух вэ?</div>
+    <div class="chips" id="chips">
+      <button>Латте хэд вэ?</button>
+      <button>Хүргэлт хийдэг үү?</button>
+      <button>Хурлын өрөө бий юу?</button>
+      <button>Ажлын цаг</button>
+    </div>
+  </div>
+  <form class="chat-form" id="chatForm">
+    <input id="chatInput" type="text" placeholder="Асуултаа бичих эсвэл 🎤 дарж ярина уу..." maxlength="1000" autocomplete="off">
+    <button type="button" class="mic" id="chatMic" aria-label="Дуугаар асуух" title="Дуугаар асуух">🎤</button>
+    <button type="submit" id="chatSend">Илгээх</button>
+  </form>
+</div>
+
+<script>
+(() => {
+  const panel = document.getElementById("chatPanel");
+  const body = document.getElementById("chatBody");
+  const form = document.getElementById("chatForm");
+  const input = document.getElementById("chatInput");
+  const send = document.getElementById("chatSend");
+  const chips = document.getElementById("chips");
+  const history = []; // {role, content} — серверт контекст болгон илгээнэ
+
+  const toggle = (open) => {
+    panel.classList.toggle("open", open);
+    if (open) input.focus();
+  };
+  document.getElementById("chatToggle").onclick = () => toggle(!panel.classList.contains("open"));
+  document.getElementById("chatClose").onclick = () => toggle(false);
+
+  // textContent ашигладаг тул хариултад HTML орсон ч ажиллахгүй (XSS-ээс хамгаална)
+  const addMsg = (text, cls) => {
+    const el = document.createElement("div");
+    el.className = "msg " + cls;
+    el.textContent = text;
+    body.appendChild(el);
+    body.scrollTop = body.scrollHeight;
+    return el;
+  };
+
+  const ask = async (question) => {
+    question = question.trim();
+    if (!question || send.disabled) return;
+    chips.remove();
+    addMsg(question, "user");
+    history.push({ role: "user", content: question });
+    input.value = "";
+    send.disabled = true;
+    const typing = addMsg("Бичиж байна...", "bot typing");
+
+    try {
+      const res = await fetch("/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ messages: history.slice(-10) }),
+      });
+      const data = await res.json();
+      typing.remove();
+      if (!res.ok) throw new Error(data.error || "Алдаа гарлаа.");
+      addMsg(data.reply, "bot");
+      history.push({ role: "assistant", content: data.reply });
+    } catch (err) {
+      typing.remove();
+      history.pop(); // амжилтгүй асуултыг түүхэнд үлдээхгүй
+      addMsg(err.message || "Сервертэй холбогдож чадсангүй.", "bot err");
+    } finally {
+      send.disabled = false;
+      input.focus();
+    }
+  };
+
+  form.onsubmit = (e) => { e.preventDefault(); ask(input.value); };
+  chips.querySelectorAll("button").forEach((b) => (b.onclick = () => ask(b.textContent)));
+
+  // ---------- Микрофон: бичлэг → WAV → /api/transcribe → асуултын нүд ----------
+  const mic = document.getElementById("chatMic");
+  const SAMPLE_RATE = 16000;     // 16kHz моно — яриа танихад хангалттай, файл жижиг
+  const MIN_SECONDS = 1.7;       // Chimege WAV-ийн доод хэмжээ 50KB ≈ 1.6 сек
+  const MAX_SECONDS = 60;        // 3MB-аас хэтрэхгүй байх
+  let recorder = null, stopTimer = null;
+
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) {
+    mic.disabled = true;
+    mic.title = "Энэ хөтөч микрофон дэмжихгүй байна";
+  }
+
+  const setMic = (state) => {
+    mic.classList.toggle("rec", state === "rec");
+    mic.classList.toggle("busy", state === "busy");
+    mic.disabled = state === "busy";
+    mic.textContent = state === "rec" ? "⏹" : state === "busy" ? "⏳" : "🎤";
+    mic.title = state === "rec" ? "Дарж зогсооно" : "Дуугаар асуух";
+    input.placeholder = state === "rec" ? "Сонсож байна... дуусаад ⏹ дарна уу"
+      : state === "busy" ? "Яриаг текст болгож байна..."
+      : "Асуултаа бичих эсвэл 🎤 дарж ярина уу...";
+  };
+
+  // Ямар ч аудиог 16kHz моно 16-бит WAV болгоно
+  const toWav = async (blob) => {
+    const ctx = new AudioContext();
+    const decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+    ctx.close();
+    const length = Math.max(Math.ceil(decoded.duration * SAMPLE_RATE), Math.ceil(MIN_SECONDS * SAMPLE_RATE));
+    const offline = new OfflineAudioContext(1, length, SAMPLE_RATE); // богино бол чимээгүйгээр дүүргэнэ
+    const src = offline.createBufferSource();
+    src.buffer = decoded;
+    src.connect(offline.destination);
+    src.start();
+    const samples = (await offline.startRendering()).getChannelData(0);
+
+    const buf = new ArrayBuffer(44 + samples.length * 2);
+    const v = new DataView(buf);
+    const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+    str(0, "RIFF"); v.setUint32(4, 36 + samples.length * 2, true); str(8, "WAVE");
+    str(12, "fmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, SAMPLE_RATE, true); v.setUint32(28, SAMPLE_RATE * 2, true);
+    v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+    str(36, "data"); v.setUint32(40, samples.length * 2, true);
+    samples.forEach((s, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, s)) * 0x7fff, true));
+    return new Blob([buf], { type: "audio/wav" });
+  };
+
+  const MIC_FALLBACK = "Уучлаарай, яриаг таньж чадсангүй. Дахин оролдох эсвэл асуултаа бичгээр бичнэ үү.";
+
+  const transcribe = async (blob) => {
+    setMic("busy");
+    try {
+      const wav = await toWav(blob);
+      const res = await fetch("/api/transcribe", {
+        method: "POST",
+        headers: { "Content-Type": "audio/wav" },
+        body: wav,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        // Серверийн мессеж зочинд зориулагдсан; байхгүй бол ерөнхий мессеж
+        addMsg(data.error || MIC_FALLBACK, "bot err");
+        return;
+      }
+      input.value = data.text;   // автоматаар илгээхгүй — хэрэглэгч шалгаад «Илгээх» дарна
+    } catch (err) {
+      // Сүлжээ тасрах, бичлэг уншигдахгүй гэх мэт: техникийн текстийг зочинд харуулахгүй
+      console.error("Микрофоны алдаа:", err);
+      addMsg(MIC_FALLBACK, "bot err");
+    } finally {
+      setMic("idle");
+      input.focus();
+    }
+  };
+
+  const startRecording = async () => {
+    let stream;
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    } catch {
+      addMsg("Микрофон ашиглах зөвшөөрөл өгөөгүй байна. Хөтчийн хаягийн мөрний 🔒 дүрсээс зөвшөөрнө үү.", "bot err");
+      return;
+    }
+    const chunks = [];
+    recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+    recorder.onstop = () => {
+      clearTimeout(stopTimer);
+      stream.getTracks().forEach((t) => t.stop()); // микрофоныг унтраана
+      recorder = null;
+      if (chunks.length) transcribe(new Blob(chunks, { type: chunks[0].type }));
+      else setMic("idle");
+    };
+    recorder.start();
+    setMic("rec");
+    stopTimer = setTimeout(() => recorder?.stop(), MAX_SECONDS * 1000);
+  };
+
+  mic.onclick = () => (recorder ? recorder.stop() : startRecording());
+})();
+</script>
+
+</body>
+</html>

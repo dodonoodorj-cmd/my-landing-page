@@ -1,2 +1,2 @@
-pypdf
-certifi
+pypdf==7.4.2
+certifi==2026.11.20

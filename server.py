@@ -18,6 +18,7 @@ import os
 import ssl
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -31,6 +32,19 @@ for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
 
 ROOT = Path(__file__).resolve().parent
+
+
+def https_open(request: urllib.request.Request, timeout: int = 30, context: ssl.SSLContext | None = None):
+    """Зөвхөн https:// хаяг руу хүсэлт илгээнэ.
+
+    urlopen нь file:// зэрэг хаягаар компьютерийн файл уншиж чаддаг (bandit B310).
+    Хаягийг эндээс шалгаснаар зөвхөн https хүсэлт гарна.
+    """
+    if urllib.parse.urlsplit(request.full_url).scheme != "https":
+        raise ValueError(f"Зөвхөн https хаяг зөвшөөрнө: {request.full_url}")
+    return urllib.request.urlopen(request, timeout=timeout, context=context)  # nosec B310
+
+
 NO_INFO = "Энэ талаар мэдээлэл алга"
 
 
@@ -117,7 +131,7 @@ class AIAssistant:
             },
             method="POST",
         )
-        with urllib.request.urlopen(request, timeout=30) as response:
+        with https_open(request) as response:
             data = json.loads(response.read().decode("utf-8"))
         return data["choices"][0]["message"]["content"].strip()
 
@@ -169,7 +183,7 @@ class SpeechToText:
             method="POST",
         )
         try:
-            with urllib.request.urlopen(request, timeout=30, context=self.ssl_context) as response:
+            with https_open(request, context=self.ssl_context) as response:
                 return response.read().decode("utf-8").strip()
         except urllib.error.HTTPError as e:
             code = e.headers.get("Error-Code", "")
@@ -349,4 +363,10 @@ class LandingPageServer:
 
 
 if __name__ == "__main__":
-    LandingPageServer(port=3000).start()
+    # Өөрийн компьютер дээр: localhost:3000.
+    # Deploy хийх сервер PORT-ыг өгдөг бөгөөд гаднаас хандахын тулд 0.0.0.0 дээр сонсоно.
+    port = int(os.environ.get("PORT", 3000))
+    deployed = "PORT" in os.environ
+    # bandit B104: 0.0.0.0 нь зөвхөн deploy үед (PORT өгөгдсөн) хэрэглэгдэнэ — санаатай
+    host = os.environ.get("HOST", "0.0.0.0" if deployed else "localhost")  # nosec B104
+    LandingPageServer(host=host, port=port).start()
